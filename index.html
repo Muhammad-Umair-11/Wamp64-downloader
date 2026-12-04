@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAMP64 Setup Kit</title>
+<meta name="description" content="Download WAMP64 and the Visual C++ redistributables it needs, in the right order.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Class setup kit</p>
+    <h1>WAMP64 <span>Setup Kit</span></h1>
+    <p class="lead">Everything you need to run PHP, Apache and MySQL on Windows. Install the redistributables first, then WAMP64.</p>
+    <a class="btn primary" href="#step1">Start: Step 1 &darr;</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <ol class="steps">
+    <li><b>1</b> Install the Visual C++ files</li>
+    <li><b>2</b> Install WAMP64</li>
+    <li><b>3</b> Start WAMP and test</li>
+  </ol>
+
+  <section id="step1">
+    <h2><span class="num">1</span> Visual C++ Redistributables</h2>
+    <p>WAMP will not start without these. Download <strong>all 8</strong> and run them from top to bottom (oldest first). If it says <em>"already installed"</em>, just click Close and go to the next one.</p>
+
+    <div class="table" role="table">
+      <div class="row head" role="row"><span>Version</span><span>64-bit</span><span>32-bit</span></div>
+
+      <div class="row" role="row">
+        <span class="ver"><b>Visual C++ 2010</b><small>v10.0</small></span>
+        <a class="btn" href="downloads/vcredist-2010-x64.exe" download>x64 <small>9.8 MB</small></a>
+        <a class="btn ghost" href="downloads/vcredist-2010-x86.exe" download>x86 <small>8.6 MB</small></a>
+      </div>
+      <div class="row" role="row">
+        <span class="ver"><b>Visual C++ 2012</b><small>v11.0</small></span>
+        <a class="btn" href="downloads/vcredist-2012-x64.exe" download>x64 <small>6.9 MB</small></a>
+        <a class="btn ghost" href="downloads/vcredist-2012-x86.exe" download>x86 <small>6.3 MB</small></a>
+      </div>
+      <div class="row" role="row">
+        <span class="ver"><b>Visual C++ 2013</b><small>v12.0</small></span>
+        <a class="btn" href="downloads/vcredist-2013-x64.exe" download>x64 <small>6.9 MB</small></a>
+        <a class="btn ghost" href="downloads/vcredist-2013-x86.exe" download>x86 <small>6.2 MB</small></a>
+      </div>
+      <div class="row" role="row">
+        <span class="ver"><b>Visual C++ 2015&ndash;2022</b><small>v14</small></span>
+        <a class="btn" href="downloads/vcredist-2015-2022-x64.exe" download>x64 <small>18 MB</small></a>
+        <a class="btn ghost" href="downloads/vcredist-2015-2022-x86.exe" download>x86 <small>6.6 MB</small></a>
+      </div>
+    </div>
+
+    <p class="note">Not sure which one you need? Get both. A 64-bit Windows PC can (and for WAMP, should) have x64 <em>and</em> x86 installed.</p>
+  </section>
+
+  <section id="step2">
+    <h2><span class="num">2</span> WAMP64</h2>
+    <p>The installer is too big to host here, so it comes straight from the official WampServer project. Pick the <strong>64-bit</strong> installer (<code>wampserver3.x.x_x64.exe</code>).</p>
+    <div class="cards">
+      <a class="card" href="https://sourceforge.net/projects/wampserver/files/latest/download" target="_blank" rel="noopener">
+        <b>Download WAMP64</b>
+        <span>SourceForge &middot; official mirror</span>
+      </a>
+      <a class="card alt" href="https://www.wampserver.com/en/" target="_blank" rel="noopener">
+        <b>Official website</b>
+        <span>wampserver.com &middot; all versions</span>
+      </a>
+    </div>
+    <p class="note">Install to the default <code>C:\wamp64</code>. Do not put it in a folder with spaces or in Program Files.</p>
+  </section>
+
+  <section id="step3">
+    <h2><span class="num">3</span> Start and test</h2>
+    <ol class="plain">
+      <li>Open <b>WampServer64</b> from the Start menu.</li>
+      <li>Wait for the tray icon (bottom-right) to turn <b class="g">green</b>.</li>
+      <li>Open <a href="http://localhost" target="_blank" rel="noopener"><code>http://localhost</code></a> in your browser. You should see the WAMP page.</li>
+      <li>Put your own projects in <code>C:\wamp64\www\</code>.</li>
+    </ol>
+  </section>
+
+  <section id="help">
+    <h2>Troubleshooting</h2>
+    <details>
+      <summary>Tray icon stays orange or red</summary>
+      <p>Usually a missing redistributable or a port clash. Re-run all 8 installers from Step 1, then restart WAMP. If it is still orange, close Skype/IIS/other web servers that use port 80.</p>
+    </details>
+    <details>
+      <summary><code>MSVCR110.dll</code> / <code>VCRUNTIME140.dll</code> is missing</summary>
+      <p>That is exactly what Step 1 fixes. Install the 2012 (MSVCR110) or 2015&ndash;2022 (VCRUNTIME140) package, x64 and x86.</p>
+    </details>
+    <details>
+      <summary>Windows says "Windows protected your PC"</summary>
+      <p>The files are the original Microsoft installers. Click <b>More info</b> then <b>Run anyway</b>. You can verify them against <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+    </details>
+    <details>
+      <summary>Browser blocks the download</summary>
+      <p>Some browsers warn about <code>.exe</code> files from unfamiliar sites. Choose <b>Keep</b> in the download list.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>These are unmodified Microsoft redistributable installers. WampServer is a separate project and belongs to its authors. This page is not affiliated with either.</p>
+  </div>
+</footer>
+
+</body>
+</html>
